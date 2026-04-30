@@ -1,0 +1,52 @@
+services:
+  homepage:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      FAMILY_PASSWORD_HASH: ${FAMILY_PASSWORD_HASH}
+      SESSION_SECRET: ${SESSION_SECRET}
+      PRIVATE_MEDIA_ROOT: /data/family
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost}
+    volumes:
+      - family_media:/data/family
+    networks:
+      - web
+
+  faangmula:
+    build: ./deploy/faangmula
+    restart: unless-stopped
+    networks:
+      - web
+
+  charlenet:
+    build: ./deploy/charlenet
+    restart: unless-stopped
+    networks:
+      - web
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:-localhost}
+      FAANGMULA_DOMAIN: ${FAANGMULA_DOMAIN:-faangmula.localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - homepage
+    networks:
+      - web
+
+volumes:
+  family_media:
+  caddy_data:
+  caddy_config:
+
+networks:
+  web:

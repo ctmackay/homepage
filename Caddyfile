@@ -1,0 +1,9 @@
+{$SITE_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy homepage:3000
+}
+
+{$FAANGMULA_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy faangmula:8080
+}

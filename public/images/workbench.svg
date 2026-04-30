@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Abstract software workbench">
+  <rect width="900" height="900" fill="#f3efe7"/>
+  <path d="M110 165h680v190H110z" fill="#102033"/>
+  <path d="M150 215h240v24H150zm0 54h360v24H150zm0 54h180v24H150z" fill="#9ee7d1"/>
+  <path d="M110 405h305v310H110z" fill="#ffffff"/>
+  <path d="M465 405h325v140H465z" fill="#2456b8"/>
+  <path d="M465 585h325v130H465z" fill="#087f5b"/>
+  <circle cx="230" cy="560" r="70" fill="#c2410c"/>
+  <path d="M165 670h180v18H165zm355-190h215v22H520zm0 57h142v22H520zm0 119h215v22H520z" fill="#181612"/>
+  <path d="M103 140h694v24H103z" fill="#181612"/>
+  <path d="M150 760h600v22H150z" fill="#665f55"/>
+</svg>
